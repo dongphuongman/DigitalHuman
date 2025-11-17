@@ -1,0 +1,7 @@
+{
+  "name": "Digital Human Realtime",
+  "description": "A real-time human-machine interaction system where users can speak to a digital human avatar powered by Gemini AI. The system performs real-time speech recognition, sends the text to an LLM for intelligent responses, converts the responses to natural speech (TTS), and synchronizes the avatar's lip movements.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
