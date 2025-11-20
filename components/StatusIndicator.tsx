@@ -1,12 +1,14 @@
+
 import React from 'react';
 import type { ConnectionState, ActivityState } from '../types';
 
 interface StatusIndicatorProps {
   connectionState: ConnectionState;
   activityState: ActivityState;
+  isDarkMode: boolean;
 }
 
-const StatusIndicator: React.FC<StatusIndicatorProps> = ({ connectionState, activityState }) => {
+const StatusIndicator: React.FC<StatusIndicatorProps> = ({ connectionState, activityState, isDarkMode }) => {
   let color = 'bg-gray-400';
   let text = 'Disconnected';
   let pulse = false;
@@ -35,7 +37,7 @@ const StatusIndicator: React.FC<StatusIndicatorProps> = ({ connectionState, acti
   return (
     <div className="flex items-center space-x-2">
       <div className={`w-3 h-3 rounded-full ${color} ${pulse ? 'animate-pulse' : ''}`}></div>
-      <span className="text-sm font-semibold text-gray-700">{text}</span>
+      <span className={`text-sm font-semibold ${isDarkMode ? 'text-gray-300' : 'text-gray-700'}`}>{text}</span>
     </div>
   );
 };

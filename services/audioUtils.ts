@@ -1,5 +1,8 @@
 
-import { Blob } from '@google/genai';
+export interface PcmBlob {
+  data: string;
+  mimeType: string;
+}
 
 export function decode(base64: string): Uint8Array {
   const binaryString = atob(base64);
@@ -39,7 +42,7 @@ export async function decodeAudioData(
   return buffer;
 }
 
-export function createPcmBlob(data: Float32Array): Blob {
+export function createPcmBlob(data: Float32Array): PcmBlob {
     const l = data.length;
     const int16 = new Int16Array(l);
     for (let i = 0; i < l; i++) {
